@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Праздничное меню</title>
+<style>
+  :root {
+    --bg: #0b1a2a;
+    --bg2: #12263a;
+    --gold: #e8c37a;
+    --gold-soft: #c9a45c;
+    --text: #f3ead7;
+    --muted: #9fb0c0;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(232,195,122,0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: radial-gradient(circle at 20% 0%, #16324a 0%, var(--bg) 55%, #060f18 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+    line-height: 1.6;
+  }
+  .snow {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.5), transparent),
+      radial-gradient(2px 2px at 70% 20%, rgba(255,255,255,.35), transparent),
+      radial-gradient(1.5px 1.5px at 40% 70%, rgba(255,255,255,.4), transparent),
+      radial-gradient(2px 2px at 85% 60%, rgba(255,255,255,.3), transparent),
+      radial-gradient(1.5px 1.5px at 10% 85%, rgba(255,255,255,.35), transparent);
+    background-size: 100% 100%;
+    opacity: .6;
+  }
+  .wrap { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 50px; }
+  .invite {
+    max-width: 640px;
+    margin: 0 auto 30px;
+    color: var(--gold-soft);
+    font-size: 17px;
+    font-style: italic;
+    letter-spacing: .5px;
+    line-height: 1.7;
+    padding: 14px 18px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .ornament {
+    color: var(--gold-soft);
+    letter-spacing: 12px;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: normal;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-shadow: 0 0 24px rgba(232,195,122,.25);
+  }
+  .subtitle {
+    margin-top: 12px;
+    color: var(--muted);
+    font-style: italic;
+    font-size: 17px;
+    letter-spacing: 1px;
+  }
+  .divider {
+    width: 120px; height: 1px; margin: 26px auto 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .section { margin-bottom: 46px; }
+  .section-title {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 22px; color: var(--gold);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 22px; font-weight: normal;
+  }
+  .section-title::before,
+  .section-title::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border));
+  }
+  .section-title::after { background: linear-gradient(90deg, var(--border), transparent); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(6px);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 30px rgba(232,195,122,.12);
+  }
+  .dish-row {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  }
+  .dish-name {
+    font-size: 20px; color: var(--text);
+  }
+  .dish-dots {
+    flex: 1;
+    border-bottom: 1px dotted var(--border);
+    margin: 0 8px 6px;
+    min-width: 20px;
+  }
+  .dish-weight {
+    color: var(--muted); font-size: 14px; white-space: nowrap;
+  }
+  .dish-desc {
+    margin-top: 6px; color: var(--muted); font-size: 15px; font-style: italic;
+  }
+
+  .alco-note {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.7;
+  }
+  .alco-note .santa { font-size: 22px; margin-right: 6px; vertical-align: middle; }
+
+  footer {
+    text-align: center; margin-top: 60px;
+    color: var(--muted); font-size: 14px; letter-spacing: 1px;
+  }
+  footer .gold { color: var(--gold-soft); }
+
+  @media (max-width: 520px) {
+    .dish-row { flex-wrap: wrap; }
+    .dish-dots { display: none; }
+    .dish-weight { margin-left: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="snow"></div>
+<div class="wrap">
+
+  <header>
+    <p class="invite">Лунатик, хвост, бродяга и сохатый, торжественно приглашают вас на празднование госрасстрела 01.01.2027</p>
+    <div class="ornament">✦ ✦ ✦</div>
+    <h1>Праздничное меню</h1>
+    <p class="subtitle">В программе: конкурс мокрых маек, шоу «давай поженим Илью Мигунова», музыкальные стульчики в ROBLOX, конкурс стихотворений на политические темы с включённым мессенджером MAX, оргия.</p>
+    <div class="divider"></div>
+  </header>
+
+  <!-- РАЗДЕЛ: Салаты и закуски -->
+  <section class="section">
+    <h2 class="section-title">Закуски и салаты</h2>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Оливье</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">—</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Селёдка под шубой</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">—</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Салат «Обжорка»</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">—</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Лепешки с говядиной (типо тако)</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">—</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Бутерброды с риттер шпротами</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">—</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Колбасно сасная нарезка</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">—</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Селедочка в масле</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">—</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ: Горячее -->
+  <section class="section">
+    <h2 class="section-title">Горячее</h2>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Картошечка в моторном масле с травами (гарнир)</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">—</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Куриные сиси и жопы с сыром и ананасами</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">—</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Коровье гнездо</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">—</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Овощная блядота гриль (гарнир)</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">—</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ: Напитки -->
+  <section class="section">
+    <h2 class="section-title">Напитки</h2>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Сок фруктовый в ассортименте</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">10 литров</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Газированные напитки в ассортименте</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">6 литров</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Минеральная вода «Псыж»</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">3 шт</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ: Алкоголь -->
+  <section class="section">
+    <h2 class="section-title">Алкоголь</h2>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Martini Fiero</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">1 L — 2 шт</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Водка «Царская»</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">1 L — 4 шт</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Настойки</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">0.5 L — 3 шт</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Шампанское</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">0.7 L — 2 шт</span>
+      </div>
+    </div>
+
+    <p class="alco-note">
+      <span class="santa">🎅</span> Алкогольные изыски в виде экзотических напитков рекомендуем брать себе отдельно
+    </p>
+  </section>
+
+  <!-- РАЗДЕЛ: Десерты и фрукты (в самом низу) -->
+  <section class="section">
+    <h2 class="section-title">Десерты и фрукты</h2>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Конфеты «Добрянка»</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">1488 г</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Мандарины</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">1488 г</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Фруктовая нарезка (яблоко, банан, груша)</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">1337 г</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dish-row">
+        <span class="dish-name">Белевская пастила</span>
+        <span class="dish-dots"></span>
+        <span class="dish-weight">1 шт</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="gold">✦</span> С Новым годом и не забудьте получить талон на госрасстрел! <span class="gold">✦</span>
+  </footer>
+
+</div>
+</body>
+</html>
